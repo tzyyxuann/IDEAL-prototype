@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDEAL concept prototype - Smart Approval Inbox and Cash Weather</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="banner">Student concept prototype. All names and figures are synthetic. Not affiliated with DBS.</div>
+<div class="layout">
+  <nav class="side" aria-label="Main">
+    <p class="brand">IDEAL concept</p>
+    <button class="nav active" data-view="approvals">Approval inbox</button>
+    <button class="nav" data-view="cash">Cash weather</button>
+    <button class="nav" data-view="audit">Audit trail</button>
+    <button class="nav" data-view="settings">AI settings</button>
+  </nav>
+
+  <main>
+    <section id="view-approvals" class="view">
+      <h1>Approval inbox</h1>
+      <p class="muted" id="ai-note"></p>
+      <div class="two">
+        <div id="list"></div>
+        <div class="card" id="detail"></div>
+      </div>
+    </section>
+
+    <section id="view-cash" class="view hidden">
+      <h1>Cash weather</h1>
+      <div class="card" id="weather"></div>
+      <div class="card">
+        <h2>Next 6 weeks</h2>
+        <div id="chart"></div>
+        <p class="muted">Line = expected balance. Shaded band = best and worst case. Dashed line = your safety buffer.</p>
+      </div>
+      <div class="card">
+        <h2>Customers to watch</h2>
+        <div id="watch"></div>
+        <div id="finance" class="note hidden"></div>
+      </div>
+    </section>
+
+    <section id="view-audit" class="view hidden">
+      <h1>Audit trail</h1>
+      <p class="muted">Every flag and every human decision is recorded here.</p>
+      <div class="card"><table id="audit"><thead><tr><th>Time</th><th>Who</th><th>Event</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <h1>AI settings</h1>
+      <div class="card">
+        <label class="row"><span><strong>AI payment checks</strong><br><span class="muted">Owner kill switch. When off, payments need manual review only.</span></span>
+          <input type="checkbox" id="ai-on" checked></label>
+        <label class="row"><span><strong>Flag threshold: <span id="thr-val">40</span></strong><br><span class="muted">Payments scoring at or above this are flagged.</span></span>
+          <input type="range" id="thr" min="20" max="80" step="5" value="40"></label>
+        <label class="row"><span><strong>Cash safety buffer (S$k)</strong><br><span class="muted">Weather turns cloudy below this balance.</span></span>
+          <input type="range" id="buf" min="0" max="80" step="5" value="40"><span id="buf-val">40</span></label>
+      </div>
+      <div class="card">
+        <h2>How the AI is used</h2>
+        <p>Risk scoring and payment-date prediction run in app.js on synthetic data. The AI never blocks or releases a payment. A person always decides.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
